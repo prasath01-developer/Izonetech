@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Code,
@@ -7,12 +7,15 @@ import {
   Shield,
   Users,
   Award,
+  X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import ScrollWorksSection from "@/components/ui/ScrollWorksSection";
 import HeroAnimatedBackground from "../components/HeroAnimatedBackground";
+import { useAdmin } from "@/context/AdminContext";
 
 const services = [
   {
@@ -125,8 +128,57 @@ const itemVariants = {
 };
 
 const Index = () => {
+  const { popups } = useAdmin();
+  const activePopup = popups.find((p) => p.isActive) ?? null;
+  const [dismissed, setDismissed] = useState(false);
   return (
     <Layout>
+      {/* Hero Popup — centered modal over hero */}
+      <AnimatePresence>
+        {activePopup && !dismissed && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center px-4"
+          >
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setDismissed(true)}
+            />
+            {/* Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              className="relative z-10 w-full max-w-md glass-card glow-border rounded-2xl p-8 text-center shadow-2xl"
+            >
+              <button
+                onClick={() => setDismissed(true)}
+                className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <X size={18} />
+              </button>
+              <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center mx-auto mb-4">
+                <Zap size={22} className="text-primary" />
+              </div>
+              <h3 className="font-display text-xl font-bold mb-3">{activePopup.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{activePopup.description}</p>
+              <button
+                onClick={() => setDismissed(true)}
+                className="mt-6 px-6 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+              >
+                Got it
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <section className="relative h-screen w-full overflow-hidden bg-white">
         {/* HERO BACKGROUND */}
         <HeroAnimatedBackground/>

@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/hooks/useTheme";
+import { AdminProvider } from "@/context/AdminContext";
 import Development from "./pages/Development";
 import Index from "./pages/Index";
 import About from "./pages/About";
@@ -16,6 +17,16 @@ import GetStarted from "./pages/GetStarted";
 import JobOpenings from "./pages/JobOpenings";
 import InternshipOpenings from "./pages/InternshipOpenings";
 import CursorRings from "./components/ui/Rings";
+import AdminDashboard from "./pages/AdminDashboard";
+import PopupManagement from "./pages/admin/PopupManagement";
+import TestimonialManagement from "./pages/admin/TestimonialManagement";
+import JobRoleManagement from "./pages/admin/JobRoleManagement";
+import ContactManagement from "./pages/admin/ContactManagement";
+import InternManagement from "./pages/admin/InternManagement";
+import ClientManagement from "./pages/admin/ClientManagement";
+import TeamManagement from "./pages/admin/TeamManagement";
+import AdminLogin from "./pages/admin/AdminLogin";
+import { ProtectedRoute } from "./components/admin";
 
 // Development pages
 import WebDevelopment from "./pages/development/WebDevelopment";
@@ -40,6 +51,7 @@ const queryClient = new QueryClient();
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
+      <AdminProvider>
       <ThemeProvider>
         <TooltipProvider>
           <Toaster />
@@ -74,11 +86,22 @@ const App = () => {
               <Route path="/services/whatsapp-marketing" element={<WhatsappMarketing />} />
               <Route path="/services/digital-election-campaign" element={<DigitalElectionCampaign />} />
               
+              {/* Admin routes */}
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+              <Route path="/admin/popups" element={<ProtectedRoute><PopupManagement /></ProtectedRoute>} />
+              <Route path="/admin/testimonials" element={<ProtectedRoute><TestimonialManagement /></ProtectedRoute>} />
+              <Route path="/admin/job-roles" element={<ProtectedRoute><JobRoleManagement /></ProtectedRoute>} />
+              <Route path="/admin/clients" element={<ProtectedRoute><ClientManagement /></ProtectedRoute>} />
+              <Route path="/admin/team" element={<ProtectedRoute><TeamManagement /></ProtectedRoute>} />
+              <Route path="/admin/interns" element={<ProtectedRoute><InternManagement /></ProtectedRoute>} />
+              <Route path="/admin/contacts" element={<ProtectedRoute><ContactManagement /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>
         </TooltipProvider>
       </ThemeProvider>
+      </AdminProvider>
     </QueryClientProvider>
   );
 };
