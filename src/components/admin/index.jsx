@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate, Navigate } from "react-router-dom";
 import {
   LayoutDashboard, MessageSquare, Star, Briefcase,
-  Mail, Users, Building2, Menu, LogOut, X, Pencil, Trash2, ChevronRight,
+  Mail, Users, Building2, Menu, LogOut, X, Pencil, Trash2, ChevronRight, UserCircle,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,13 +11,14 @@ import { cn } from "@/lib/utils";
 import { useAdmin } from "@/context/AdminContext";
 
 const navItems = [
-  { label: "Dashboard",    icon: LayoutDashboard, path: "/admin" },
-  { label: "Popups",       icon: MessageSquare,   path: "/admin/popups" },
-  { label: "Testimonials", icon: Star,            path: "/admin/testimonials" },
-  { label: "Job Roles",    icon: Briefcase,       path: "/admin/job-roles" },
-  { label: "Contacts",     icon: Mail,            path: "/admin/contacts" },
-  { label: "Interns",      icon: Users,           path: "/admin/interns" },
-  { label: "Clients",      icon: Building2,       path: "/admin/clients" },
+  { label: "Dashboard",       icon: LayoutDashboard, path: "/admin" },
+  { label: "Popups",          icon: MessageSquare,   path: "/admin/popups" },
+  { label: "Clients",         icon: Building2,       path: "/admin/clients" },
+  { label: "Testimonials",    icon: Star,            path: "/admin/testimonials" },
+  { label: "Team",            icon: UserCircle,      path: "/admin/team" },
+  { label: "Job Roles",       icon: Briefcase,       path: "/admin/job-roles" },
+  { label: "Contacts",        icon: Mail,            path: "/admin/contacts" },
+  { label: "Interns",         icon: Users,           path: "/admin/interns" },
 ];
 
 // ─── AdminLayout ──────────────────────────────────────────────────────────────
@@ -27,7 +28,7 @@ export function AdminLayout({ children }) {
   const navigate = useNavigate();
   const { adminLogout } = useAdmin();
 
-  const handleLogout = () => { adminLogout(); navigate("/"); };
+  const handleLogout = () => { adminLogout(); window.location.href = "/"; };
 
   return (
     <div className="min-h-screen flex bg-background">

@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { useAdmin } from "@/context/AdminContext";
 
 export default function AdminLogin() {
-  const { adminLogin } = useAdmin();
+  const { adminLogin, isAdminLoggedIn } = useAdmin();
+  if (isAdminLoggedIn) { window.location.href = "/admin"; return null; }
   const navigate = useNavigate();
   const [form, setForm] = useState({ username: "", password: "" });
   const [showPass, setShowPass] = useState(false);
@@ -21,7 +22,7 @@ export default function AdminLogin() {
     const ok = adminLogin(form.username, form.password);
     setLoading(false);
     if (ok) {
-      navigate("/admin");
+      window.location.href = "/admin";
     } else {
       setError("Invalid username or password.");
     }

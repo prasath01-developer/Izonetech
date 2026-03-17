@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { X, User, Mail, Briefcase, Clock, Activity, FileText, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import AdminLayout from "@/components/admin/AdminLayout";
-import DataTable from "@/components/admin/DataTable";
+import { AdminLayout, DataTable } from "@/components/admin";
 import { useAdmin } from "@/context/AdminContext";
 
 const statusColors = {

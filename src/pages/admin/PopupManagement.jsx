@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { AdminLayout, DataTable, FormModal, TextField } from "@/components/admin";
 import { useAdmin } from "@/context/AdminContext";
 
-const empty = { title: "", description: "" };
+const empty = { title: "", description: "", isActive: false };
 
 export default function PopupManagement() {
   const { popups, popupOps } = useAdmin();
@@ -30,9 +30,25 @@ export default function PopupManagement() {
     close();
   };
 
+  const toggleActive = (row) => popupOps.update(row.id, { isActive: !row.isActive });
+
   const columns = [
     { key: "title", label: "Title" },
-    { key: "description", label: "Description" },
+    { key: "description", label: "Description", render: (v) => <span className="line-clamp-1 max-w-xs">{v}</span> },
+    {
+      key: "isActive", label: "Status",
+      render: (v, row) => (
+        <button
+          onClick={(e) => { e.stopPropagation(); toggleActive(row); }}
+          className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+            v ? "bg-green-500/15 text-green-500 border-green-500/30 hover:bg-green-500/25"
+              : "bg-muted text-muted-foreground border-border hover:bg-muted/80"
+          }`}
+        >
+          {v ? "Active" : "Inactive"}
+        </button>
+      ),
+    },
   ];
 
   return (

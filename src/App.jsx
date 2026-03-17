@@ -22,8 +22,9 @@ import JobRoleManagement from "./pages/admin/JobRoleManagement";
 import ContactManagement from "./pages/admin/ContactManagement";
 import InternManagement from "./pages/admin/InternManagement";
 import ClientManagement from "./pages/admin/ClientManagement";
+import TeamManagement from "./pages/admin/TeamManagement";
 import AdminLogin from "./pages/admin/AdminLogin";
-import ProtectedRoute from "./components/admin/ProtectedRoute";
+import { ProtectedRoute } from "./components/admin";
 
 // Development pages
 import WebDevelopment from "./pages/development/WebDevelopment";
@@ -87,6 +88,7 @@ const App = () => {
               <Route path="/admin/testimonials" element={<ProtectedRoute><TestimonialManagement /></ProtectedRoute>} />
               <Route path="/admin/job-roles" element={<ProtectedRoute><JobRoleManagement /></ProtectedRoute>} />
               <Route path="/admin/clients" element={<ProtectedRoute><ClientManagement /></ProtectedRoute>} />
+              <Route path="/admin/team" element={<ProtectedRoute><TeamManagement /></ProtectedRoute>} />
               <Route path="/admin/interns" element={<ProtectedRoute><InternManagement /></ProtectedRoute>} />
               <Route path="/admin/contacts" element={<ProtectedRoute><ContactManagement /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />

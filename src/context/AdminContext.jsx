@@ -32,6 +32,7 @@ export const AdminProvider = ({ children }) => {
   const [clients, setClients] = useState(() => load("admin_clients", []));
   const [internApplications, setInternApplications] = useState(() => load("admin_intern_apps", []));
   const [jobApplications, setJobApplications] = useState(() => load("admin_job_apps", []));
+  const [teamMembers, setTeamMembers] = useState(() => load("admin_team", []));
 
   useEffect(() => { persist("admin_popups", popups); }, [popups]);
   useEffect(() => { persist("admin_testimonials", testimonials); }, [testimonials]);
@@ -41,6 +42,7 @@ export const AdminProvider = ({ children }) => {
   useEffect(() => { persist("admin_clients", clients); }, [clients]);
   useEffect(() => { persist("admin_intern_apps", internApplications); }, [internApplications]);
   useEffect(() => { persist("admin_job_apps", jobApplications); }, [jobApplications]);
+  useEffect(() => { persist("admin_team", teamMembers); }, [teamMembers]);
 
   const adminLogin = (username, password) => {
     if (username === ADMIN_USER && password === ADMIN_PASS) {
@@ -86,6 +88,7 @@ export const AdminProvider = ({ children }) => {
         clients, clientOps: makeCrud(setClients),
         internApplications, internAppOps: makeCrud(setInternApplications), addInternApplication,
         jobApplications, jobAppOps: makeCrud(setJobApplications), addJobApplication,
+        teamMembers, teamOps: makeCrud(setTeamMembers),
       }}
     >
       {children}

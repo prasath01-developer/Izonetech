@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
-import { MessageSquare, Star, Briefcase, Mail, Users, Building2 } from "lucide-react";
+import { MessageSquare, Star, Briefcase, Mail, Users, Building2, UserCircle } from "lucide-react";
 import { AdminLayout } from "@/components/admin";
 import { useAdmin } from "@/context/AdminContext";
 
 const modules = [
-  { label: "Popups",       icon: MessageSquare, path: "/admin/popups",       key: "popups",       color: "text-blue-500",   bg: "bg-blue-500/10" },
-  { label: "Testimonials", icon: Star,          path: "/admin/testimonials", key: "testimonials", color: "text-yellow-500", bg: "bg-yellow-500/10" },
-  { label: "Job Roles",    icon: Briefcase,     path: "/admin/job-roles",    key: "jobRoles",     color: "text-purple-500", bg: "bg-purple-500/10" },
-  { label: "Contacts",     icon: Mail,          path: "/admin/contacts",     key: "contacts",     color: "text-green-500",  bg: "bg-green-500/10" },
+  { label: "Popups",       icon: MessageSquare, path: "/admin/popups",       key: "popups",             color: "text-blue-500",   bg: "bg-blue-500/10" },
+  { label: "Clients",      icon: Building2,     path: "/admin/clients",      key: "clients",            color: "text-pink-500",   bg: "bg-pink-500/10" },
+  { label: "Testimonials", icon: Star,          path: "/admin/testimonials", key: "testimonials",       color: "text-yellow-500", bg: "bg-yellow-500/10" },
+  { label: "Team",         icon: UserCircle,    path: "/admin/team",         key: "teamMembers",        color: "text-cyan-500",   bg: "bg-cyan-500/10" },
+  { label: "Job Roles",    icon: Briefcase,     path: "/admin/job-roles",    key: "jobRoles",           color: "text-purple-500", bg: "bg-purple-500/10" },
+  { label: "Contacts",     icon: Mail,          path: "/admin/contacts",     key: "contacts",           color: "text-green-500",  bg: "bg-green-500/10" },
   { label: "Interns",      icon: Users,         path: "/admin/interns",      key: "internApplications", color: "text-orange-500", bg: "bg-orange-500/10" },
-  { label: "Clients",      icon: Building2,     path: "/admin/clients",      key: "clients",      color: "text-pink-500",   bg: "bg-pink-500/10" },
 ];
 
 export default function AdminDashboard() {

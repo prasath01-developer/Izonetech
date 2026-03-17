@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { Plus, X, User, Mail, Phone, Briefcase, MapPin, FileText, GraduationCap, Clock, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import AdminLayout from "@/components/admin/AdminLayout";
-import DataTable from "@/components/admin/DataTable";
-import FormModal from "@/components/admin/FormModal";
-import { TextField, SelectField } from "@/components/admin/Fields";
+import { AdminLayout, DataTable, FormModal, TextField, SelectField } from "@/components/admin";
 import { useAdmin } from "@/context/AdminContext";
 
 const emptyRole = { roleName: "", qualification: "", experience: "", location: "", workCulture: "" };

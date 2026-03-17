@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import AdminLayout from "@/components/admin/AdminLayout";
-import DataTable from "@/components/admin/DataTable";
-import FormModal from "@/components/admin/FormModal";
-import { TextField } from "@/components/admin/Fields";
+import { AdminLayout, DataTable, FormModal, TextField } from "@/components/admin";
 import { useAdmin } from "@/context/AdminContext";
 
 const empty = { clientName: "", companyName: "", contactEmail: "", phoneNumber: "", projectDetails: "" };

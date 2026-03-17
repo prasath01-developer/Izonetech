@@ -129,26 +129,53 @@ const itemVariants = {
 
 const Index = () => {
   const { popups } = useAdmin();
-  const activePopup = popups[popups.length - 1] ?? null;
+  const activePopup = popups.find((p) => p.isActive) ?? null;
   const [dismissed, setDismissed] = useState(false);
   return (
     <Layout>
-      {/* Hero Popup Banner */}
+      {/* Hero Popup — centered modal over hero */}
       <AnimatePresence>
         {activePopup && !dismissed && (
           <motion.div
-            initial={{ opacity: 0, y: -40 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -40 }}
-            className="fixed top-0 left-0 right-0 z-50 bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between gap-4 shadow-lg"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center px-4"
           >
-            <div className="flex-1 text-center">
-              <span className="font-semibold">{activePopup.title}: </span>
-              <span className="text-sm">{activePopup.description}</span>
-            </div>
-            <button onClick={() => setDismissed(true)} className="shrink-0 hover:opacity-70">
-              <X size={18} />
-            </button>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setDismissed(true)}
+            />
+            {/* Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              className="relative z-10 w-full max-w-md glass-card glow-border rounded-2xl p-8 text-center shadow-2xl"
+            >
+              <button
+                onClick={() => setDismissed(true)}
+                className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <X size={18} />
+              </button>
+              <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center mx-auto mb-4">
+                <Zap size={22} className="text-primary" />
+              </div>
+              <h3 className="font-display text-xl font-bold mb-3">{activePopup.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{activePopup.description}</p>
+              <button
+                onClick={() => setDismissed(true)}
+                className="mt-6 px-6 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+              >
+                Got it
+              </button>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
