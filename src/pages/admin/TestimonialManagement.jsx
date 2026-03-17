@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { Plus, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import AdminLayout from "@/components/admin/AdminLayout";
-import DataTable from "@/components/admin/DataTable";
-import FormModal from "@/components/admin/FormModal";
-import { TextField } from "@/components/admin/Fields";
+import { AdminLayout, DataTable, FormModal, TextField } from "@/components/admin";
 import { useAdmin } from "@/context/AdminContext";
 
 const empty = { name: "", designation: "", rating: 5, description: "", image: "" };
@@ -13,7 +10,7 @@ const StarRating = ({ value, onChange }) => (
   <div className="flex gap-1">
     {[1, 2, 3, 4, 5].map((s) => (
       <button key={s} type="button" onClick={() => onChange(s)}>
-        <Star size={20} className={s <= value ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground"} />
+        <Star size={22} className={s <= value ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground"} />
       </button>
     ))}
   </div>
@@ -63,17 +60,19 @@ export default function TestimonialManagement() {
   };
 
   const columns = [
-    { key: "name", label: "Name", render: (v, row) => <div className="flex items-center gap-2"><Avatar name={v} image={row.image} />{v}</div> },
+    { key: "name", label: "Name", render: (v, row) => <div className="flex items-center gap-2"><Avatar name={v} image={row.image} /><span className="font-medium">{v}</span></div> },
     { key: "designation", label: "Designation" },
-    { key: "rating", label: "Rating", render: (v) => <div className="flex gap-0.5">{Array.from({ length: v }).map((_, i) => <Star key={i} size={14} className="fill-yellow-400 text-yellow-400" />)}</div> },
-    { key: "description", label: "Description", render: (v) => <span className="line-clamp-1 max-w-xs">{v}</span> },
+    { key: "rating", label: "Rating", render: (v) => <div className="flex gap-0.5">{Array.from({ length: v }).map((_, i) => <Star key={i} size={13} className="fill-yellow-400 text-yellow-400" />)}</div> },
+    { key: "description", label: "Review", render: (v) => <span className="line-clamp-1 max-w-xs text-xs">{v}</span> },
   ];
 
   return (
     <AdminLayout>
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="font-display text-2xl font-bold">Testimonial Management</h1>
-        <Button onClick={() => open("create")} className="gap-2"><Plus size={16} /> Add Testimonial</Button>
+      <div className="flex items-center justify-between mb-5">
+        <h1 className="font-display text-xl md:text-2xl font-bold">Testimonials</h1>
+        <Button onClick={() => open("create")} size="sm" className="gap-1.5">
+          <Plus size={15} /> <span className="hidden sm:inline">Add Testimonial</span><span className="sm:hidden">Add</span>
+        </Button>
       </div>
 
       <DataTable columns={columns} data={testimonials} onEdit={(row) => open("edit", row)} onDelete={testimonialOps.remove} />
@@ -82,15 +81,15 @@ export default function TestimonialManagement() {
         <FormModal title={modal.mode === "edit" ? "Edit Testimonial" : "New Testimonial"} onClose={close} onSubmit={handleSubmit}>
           <TextField label="Name" placeholder="John Doe" value={form.name} onChange={set("name")} error={errors.name} />
           <TextField label="Designation" placeholder="CEO, Company" value={form.designation} onChange={set("designation")} error={errors.designation} />
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <label className="text-sm font-medium">Rating</label>
             <StarRating value={form.rating} onChange={(v) => setForm((f) => ({ ...f, rating: v }))} />
           </div>
-          <TextField label="Description" placeholder="Testimonial text..." textarea value={form.description} onChange={set("description")} error={errors.description} />
-          <div className="space-y-1">
+          <TextField label="Review" placeholder="Testimonial text..." textarea value={form.description} onChange={set("description")} error={errors.description} />
+          <div className="space-y-1.5">
             <label className="text-sm font-medium">Profile Image (optional)</label>
-            <input type="file" accept="image/*" onChange={handleImage} className="text-sm text-muted-foreground" />
-            {form.image && <img src={form.image} alt="preview" className="w-12 h-12 rounded-full object-cover mt-1" />}
+            <input type="file" accept="image/*" onChange={handleImage} className="text-sm text-muted-foreground w-full" />
+            {form.image && <img src={form.image} alt="preview" className="w-12 h-12 rounded-full object-cover" />}
           </div>
         </FormModal>
       )}
