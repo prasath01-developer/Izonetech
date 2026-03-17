@@ -13,6 +13,8 @@ import NotFound from "./pages/NotFound";
 import Clients from "./pages/Clients";
 import Portfolio from "./pages/Portfolio";
 import GetStarted from "./pages/GetStarted";
+import JobOpenings from "./pages/JobOpenings";
+import InternshipOpenings from "./pages/InternshipOpenings";
 import CursorRings from "./components/ui/Rings";
 
 // Development pages
@@ -53,6 +55,9 @@ const App = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/get-started" element={<GetStarted />} />
+              <Route path="/career/jobs" element={<JobOpenings />} />
+              <Route path="/career/internships" element={<InternshipOpenings />} />
+              
               
               {/* Development routes */}
               <Route path="/development/web-development" element={<WebDevelopment/>} />

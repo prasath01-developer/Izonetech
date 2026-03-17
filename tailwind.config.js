@@ -17,15 +17,7 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: [
-          "Work Sans",
-          "Inter",
-          "Space Grotesk",
-          "ui-sans-serif",
-          "system-ui",
-        ],
-        display: ["Inter", "Space Grotesk", "sans-serif"],
-        mono: ["Inconsolata", "Space Mono", "monospace"],
+        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
 
       colors: {

@@ -132,7 +132,11 @@ export function Navbar() {
     >
       <div className="container-custom flex items-center justify-between px-4 md:px-8">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link 
+          to="/" 
+          onClick={() => window.scrollTo(0, 0)}
+          className="flex items-center gap-3 group"
+        >
           <div className="w-10 h-10 rounded-lg bg-primary/20 border border-primary/50 flex items-center justify-center group-hover:bg-primary/30 transition-all">
             <span className="text-primary font-display font-bold text-lg">
               IZ
@@ -204,6 +208,7 @@ export function Navbar() {
               ) : (
                 <Link
                   to={link.path}
+                  onClick={() => window.scrollTo(0, 0)}
                   className={`relative font-medium transition-colors duration-300 ${
                     location.pathname === link.path
                       ? "text-primary"
@@ -314,6 +319,10 @@ export function Navbar() {
                   ) : (
                     <Link
                       to={link.path}
+                      onClick={() => {
+                        setIsOpen(false);
+                        window.scrollTo(0, 0);
+                      }}
                       className={`py-2 px-4 rounded-lg transition-colors block ${
                         location.pathname === link.path
                           ? "bg-primary/20 text-primary"

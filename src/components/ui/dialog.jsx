@@ -56,7 +56,7 @@ DialogHeader.displayName = "DialogHeader";
 
 // --- Footer ---
 const DialogFooter = ({ className, ...props }) => (
-  <DialogActions className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)} {...props} />
+  <MUIDialogActions className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)} {...props} />
 );
 DialogFooter.displayName = "DialogFooter";
 

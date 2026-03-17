@@ -1,0 +1,232 @@
+import { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Briefcase, MapPin, Clock, CheckCircle2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
+import { toast } from 'sonner';
+import Layout from '@/components/Layout';
+import { Link } from 'react-router-dom';
+
+const openings = [
+  { title: 'Senior React Developer', department: 'Engineering', location: 'Remote / San Francisco', type: 'Full-time' },
+  { title: 'UI/UX Designer', department: 'Design', location: 'Remote / New York', type: 'Full-time' },
+  { title: 'DevOps Engineer', department: 'Engineering', location: 'Remote', type: 'Full-time' },
+  { title: 'Project Manager', department: 'Operations', location: 'San Francisco', type: 'Full-time' },
+  { title: 'Backend Developer (Node.js)', department: 'Engineering', location: 'Remote / London', type: 'Full-time' },
+];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
+const JobOpenings = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleApply = (job) => {
+    setSelectedJob(job);
+    setIsOpen(true);
+    setIsSubmitted(false);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+    toast.success('Application submitted successfully!');
+    
+    setTimeout(() => {
+      setIsOpen(false);
+      setIsSubmitted(false);
+    }, 2000);
+  };
+
+  return (
+    <Layout>
+      <section className="pt-32 pb-20 px-4 md:px-8 relative overflow-hidden bg-background">
+        <div className="container-custom relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <Link to="/career" className="inline-flex items-center text-primary hover:underline mb-8">
+              ← Back to Careers
+            </Link>
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+              Current <span className="gradient-text">Job Openings</span>
+            </h1>
+            <p className="text-lg text-muted-foreground mb-12">
+              Join our team of talented individuals and build innovative web solutions for global clients.
+            </p>
+          </motion.div>
+
+          <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-4 max-w-4xl mx-auto">
+            {openings.map((job, index) => (
+              <motion.div key={index} variants={itemVariants} className="glass-card p-6 hover-glow flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-display font-semibold text-lg mb-2">{job.title}</h3>
+                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1"><Briefcase className="w-4 h-4"/> {job.department}</span>
+                    <span className="flex items-center gap-1"><MapPin className="w-4 h-4"/> {job.location}</span>
+                    <span className="flex items-center gap-1"><Clock className="w-4 h-4"/> {job.type}</span>
+                  </div>
+                </div>
+                <Button 
+                  className="glow-border hover-glow shrink-0"
+                  onClick={() => handleApply(job)}
+                >
+                  Apply Now
+                </Button>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="text-center mt-12">
+            <p className="text-muted-foreground mb-4">Don't see a position that fits? We're always looking for talented people.</p>
+            <Button 
+              variant="outline" 
+              className="border-primary/50 hover:bg-primary/10"
+              onClick={() => handleApply({ title: 'General Application' })}
+            >
+              Send General Application
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Application Form Dialog */}
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-background/95 backdrop-blur-md border-primary/20">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-display font-bold">
+              Apply for <span className="gradient-text">{selectedJob?.title}</span>
+            </DialogTitle>
+            <DialogDescription>
+              Please fill out the form below to submit your application.
+            </DialogDescription>
+          </DialogHeader>
+
+          {isSubmitted ? (
+            <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
+              <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-2">
+                <CheckCircle2 className="w-10 h-10 text-primary" />
+              </div>
+              <h3 className="text-2xl font-bold">Application Received!</h3>
+              <p className="text-muted-foreground max-w-xs">
+                Thank you for your interest. Our team will review your application and get back to you soon.
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6 py-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="fullName">Full Name</Label>
+                  <Input id="fullName" placeholder="John Doe" required className="bg-background/50 border-primary/10" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email ID</Label>
+                  <Input id="email" type="email" placeholder="john@example.com" required className="bg-background/50 border-primary/10" />
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="mobile">Mobile Number</Label>
+                  <Input id="mobile" type="tel" placeholder="+1 (555) 000-0000" required className="bg-background/50 border-primary/10" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="role">Role</Label>
+                  <Input id="role" value={selectedJob?.title || ''} readOnly className="bg-muted/50 border-primary/10 cursor-not-allowed" />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="address">Address</Label>
+                <Textarea id="address" placeholder="Your residential address" className="bg-background/50 border-primary/10 min-h-[80px]" />
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="qualification">Qualification</Label>
+                  <Input id="qualification" placeholder="e.g. B.Tech Computer Science" required className="bg-background/50 border-primary/10" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="skills">Skills</Label>
+                  <Input id="skills" placeholder="e.g. React, Node.js, AWS" required className="bg-background/50 border-primary/10" />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="resume">Upload Resume</Label>
+                <div className="relative group">
+                  <Input 
+                    id="resume" 
+                    type="file" 
+                    accept=".pdf,.doc,.docx" 
+                    required 
+                    className="cursor-pointer bg-background/50 border-primary/10 file:mr-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground italic">Accepted formats: PDF, DOC, DOCX (Max 5MB)</p>
+              </div>
+
+              <div className="flex items-center space-x-2 pt-2">
+                <Checkbox id="terms" required />
+                <Label htmlFor="terms" className="text-sm font-normal leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                  I agree to the <span className="text-primary hover:underline cursor-pointer">Terms and Conditions</span> and privacy policy.
+                </Label>
+              </div>
+
+              <DialogFooter className="pt-4">
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  onClick={() => setIsOpen(false)}
+                  disabled={isSubmitting}
+                  className="border-primary/20"
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  type="submit" 
+                  disabled={isSubmitting}
+                  className="glow-border hover-glow flex-1 md:flex-none"
+                >
+                  {isSubmitting ? 'Submitting...' : 'Submit Application'}
+                </Button>
+              </DialogFooter>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
+    </Layout>
+  );
+};
+
+export default JobOpenings;
