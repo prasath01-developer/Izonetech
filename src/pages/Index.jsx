@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   Code,
@@ -7,12 +7,15 @@ import {
   Shield,
   Users,
   Award,
+  X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import ScrollWorksSection from "@/components/ui/ScrollWorksSection";
 import HeroAnimatedBackground from "../components/HeroAnimatedBackground";
+import { useAdmin } from "@/context/AdminContext";
 
 const services = [
   {
@@ -125,8 +128,30 @@ const itemVariants = {
 };
 
 const Index = () => {
+  const { popups } = useAdmin();
+  const activePopup = popups[popups.length - 1] ?? null;
+  const [dismissed, setDismissed] = useState(false);
   return (
     <Layout>
+      {/* Hero Popup Banner */}
+      <AnimatePresence>
+        {activePopup && !dismissed && (
+          <motion.div
+            initial={{ opacity: 0, y: -40 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -40 }}
+            className="fixed top-0 left-0 right-0 z-50 bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between gap-4 shadow-lg"
+          >
+            <div className="flex-1 text-center">
+              <span className="font-semibold">{activePopup.title}: </span>
+              <span className="text-sm">{activePopup.description}</span>
+            </div>
+            <button onClick={() => setDismissed(true)} className="shrink-0 hover:opacity-70">
+              <X size={18} />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <section className="relative h-screen w-full overflow-hidden bg-white">
         {/* HERO BACKGROUND */}
         <HeroAnimatedBackground/>
