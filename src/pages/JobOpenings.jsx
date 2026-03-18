@@ -69,15 +69,15 @@ const JobOpenings = () => {
     <Layout>
       <section className="pt-32 pb-20 px-4 md:px-8 relative overflow-hidden bg-background">
         <div className="container-custom relative z-10">
+          <Link to="/career" className="inline-flex items-center text-primary hover:underline mb-8">
+            ← Back to Careers
+          </Link>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-center max-w-3xl mx-auto"
           >
-            <Link to="/career" className="inline-flex items-center text-primary hover:underline mb-8">
-              ← Back to Careers
-            </Link>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Current <span className="gradient-text">Job Openings</span>
             </h1>
@@ -177,8 +177,23 @@ const JobOpenings = () => {
                   <Input id="qualification" placeholder="e.g. B.Tech Computer Science" required className="bg-background/50 border-primary/10" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="skills">Skills</Label>
-                  <Input id="skills" placeholder="e.g. React, Node.js, AWS" required className="bg-background/50 border-primary/10" />
+                  <Label htmlFor="experience">Experience</Label>
+                  <Input 
+                    id="experience" 
+                    list="experience-options" 
+                    placeholder="e.g. 2 Years, Fresher" 
+                    required 
+                    className="bg-background/50 border-primary/10" 
+                  />
+                  <datalist id="experience-options">
+                    <option value="Fresher" />
+                    <option value="1 Year" />
+                    <option value="2 Years" />
+                    <option value="3 Years" />
+                    <option value="4 Years" />
+                    <option value="5 Years" />
+                    <option value="More than 5 Years" />
+                  </datalist>
                 </div>
               </div>
 

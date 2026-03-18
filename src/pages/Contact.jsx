@@ -16,7 +16,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/Layout";
-import { useAdmin } from "@/context/AdminContext";
 
 const contactInfo = [
   {
@@ -50,7 +49,6 @@ const socialLinks = [
 
 const Contact = () => {
   const { toast } = useToast();
-  const { addContact } = useAdmin();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -69,7 +67,6 @@ const Contact = () => {
     setIsSubmitting(true);
 
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    addContact(formData);
     toast({
       title: "Message Sent!",
       description: "We'll get back to you within 24 hours.",

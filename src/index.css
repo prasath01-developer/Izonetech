@@ -2,92 +2,99 @@
 
 
 /* Tailwind layers */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
 
-/* Root CSS Variables */
+/* Root CSS Variables — Cyan / Ice-Mint palette */
 :root {
-  --background: 210 11% 87%; /* #D9DDDF */
-  --foreground: 0 0% 9%;
-  --card: 210 11% 95%;
-  --card-foreground: 0 0% 9%;
-  --popover: 210 11% 90%;
-  --popover-foreground: 0 0% 9%;
+  /* Ice-mint background: #F0FBFC */
+  --background: 183 60% 96%;
+  --foreground: 186 20% 15%;
+  /* Card: slightly deeper mint */
+  --card: 185 55% 92%;
+  --card-foreground: 186 20% 15%;
+  --popover: 184 50% 94%;
+  --popover-foreground: 186 20% 15%;
 
-  /* 🔁 REPLACED GREEN */
-  --primary: 89 60% 41%; /* #72a62a */
-  --primary-foreground: 0 0% 10%;
+  /* 🎨 PRIMARY: Medium cyan #7DD5E0 */
+  --primary: 186 60% 68%;
+  --primary-foreground: 186 40% 10%;
 
-  --secondary: 0 0% 32%;
+  /* Secondary: medium gray */
+  --secondary: 0 0% 62%;
   --secondary-foreground: 0 0% 98%;
-  --muted: 0 0% 63%;
-  --muted-foreground: 0 0% 9%;
 
-  /* 🔁 REPLACED GREEN */
-  --accent: 89 60% 41%;
-  --accent-foreground: 0 0% 10%;
+  /* Muted: light cyan tint */
+  --muted: 185 40% 88%;
+  --muted-foreground: 186 15% 35%;
+
+  /* 🎨 ACCENT: same cyan */
+  --accent: 186 60% 68%;
+  --accent-foreground: 186 40% 10%;
 
   --destructive: 0 72% 50%;
   --destructive-foreground: 0 85% 97%;
-  --border: 0 0% 83%;
-  --input: 0 0% 83%;
 
-  /* 🔁 REPLACED GREEN */
-  --ring: 89 60% 41%;
+  --border: 184 30% 78%;
+  --input: 184 30% 78%;
+
+  /* 🎨 RING */
+  --ring: 186 60% 68%;
 
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: 0 0% 9%;
-  --foreground: 210 11% 87%;
-  --card: 0 0% 14%;
-  --card-foreground: 210 11% 87%;
-  --popover: 0 0% 25%;
-  --popover-foreground: 210 11% 87%;
+  /* Dark teal-charcoal */
+  --background: 186 25% 12%;
+  --foreground: 183 50% 92%;
+  --card: 186 20% 18%;
+  --card-foreground: 183 50% 92%;
+  --popover: 186 20% 22%;
+  --popover-foreground: 183 50% 92%;
 
-  /* 🔁 REPLACED GREEN */
-  --primary: 89 60% 41%;
-  --primary-foreground: 0 0% 10%;
+  /* 🎨 PRIMARY */
+  --primary: 186 60% 68%;
+  --primary-foreground: 186 40% 10%;
 
-  --secondary: 0 0% 45%;
-  --secondary-foreground: 210 11% 87%;
-  --muted: 0 0% 45%;
-  --muted-foreground: 210 11% 87%;
+  --secondary: 0 0% 40%;
+  --secondary-foreground: 183 50% 92%;
+  --muted: 186 20% 28%;
+  --muted-foreground: 183 30% 70%;
 
-  /* 🔁 REPLACED GREEN */
-  --accent: 89 60% 41%;
-  --accent-foreground: 210 11% 87%;
+  /* 🎨 ACCENT */
+  --accent: 186 60% 68%;
+  --accent-foreground: 183 50% 92%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 85% 97%;
-  --border: 0 0% 32%;
-  --input: 0 0% 32%;
+  --border: 186 20% 28%;
+  --input: 186 20% 28%;
 
-  /* 🔁 REPLACED GREEN */
-  --ring: 89 60% 41%;
+  /* 🎨 RING */
+  --ring: 186 60% 68%;
 }
 
 .light {
-  --background: 210 11% 87%;
-  --foreground: 0 0% 10%;
-  --card: 210 11% 95%;
-  --card-foreground: 0 0% 10%;
+  --background: 183 60% 96%;
+  --foreground: 186 20% 15%;
+  --card: 185 55% 92%;
+  --card-foreground: 186 20% 15%;
 
-  /* 🔁 REPLACED GREEN */
-  --primary: 89 60% 41%;
-  --primary-foreground: 0 0% 100%;
+  /* 🎨 PRIMARY */
+  --primary: 186 60% 68%;
+  --primary-foreground: 186 40% 10%;
 
-  --secondary: 0 0% 92%;
-  --secondary-foreground: 0 0% 10%;
-  --muted: 0 0% 94%;
-  --muted-foreground: 0 0% 45%;
-  --border: 0 0% 85%;
-  --input: 0 0% 85%;
+  --secondary: 0 0% 90%;
+  --secondary-foreground: 186 20% 15%;
+  --muted: 185 40% 88%;
+  --muted-foreground: 186 15% 45%;
+  --border: 184 30% 78%;
+  --input: 184 30% 78%;
 
-  /* 🔁 REPLACED GREEN */
-  --ring: 89 60% 41%;
+  /* 🎨 RING */
+  --ring: 186 60% 68%;
 }
 
 /* Base Styles */
@@ -136,7 +143,7 @@ samp {
 
 .glow-border {
   border: 1px solid hsl(var(--primary) / 0.3);
-  box-shadow: 0 0 15px rgba(132, 204, 22, 0.15);
+  box-shadow: 0 0 15px rgba(125, 213, 224, 0.2);
 }
 
 .glow-text {
@@ -147,7 +154,7 @@ samp {
   background: linear-gradient(
     to right,
     hsl(var(--primary)),
-    #07a92f,
+    #26c6da,
     hsl(var(--primary))
   );
   -webkit-background-clip: text;
@@ -159,7 +166,7 @@ samp {
   transition: all 0.3s;
 }
 .hover-glow:hover {
-  box-shadow: 0 0 30px rgba(132, 204, 22, 0.3);
+  box-shadow: 0 0 30px rgba(125, 213, 224, 0.35);
 }
 
 .section-padding {

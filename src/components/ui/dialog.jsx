@@ -4,9 +4,14 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // --- Dialog Root ---
-const Dialog = ({ open, onClose, children, ...props }) => {
+const Dialog = ({ open, onOpenChange, onClose, children, ...props }) => {
+  const handleClose = (event, reason) => {
+    if (onOpenChange) onOpenChange(false);
+    if (onClose) onClose(event, reason);
+  };
+
   return (
-    <MUIDialog open={open} onClose={onClose} className="z-50" {...props}>
+    <MUIDialog open={open} onClose={handleClose} className="z-50" {...props}>
       {children}
     </MUIDialog>
   );

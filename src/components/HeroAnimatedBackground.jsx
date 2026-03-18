@@ -29,11 +29,10 @@ const HeroAnimatedBackground = () => {
       ref={bgRef}
       className="absolute inset-0 pointer-events-none z-0 bg-no-repeat"
       style={{
-        backgroundImage: "url(/hero/heroimg2.svg)", // from public folder
-        backgroundSize: "130%",
-        backgroundPosition: "60% 15%",
+        backgroundImage: "url(/hero/jeremy-bishop-G9i_plbfDgk-unsplash.jpg)", 
+        backgroundSize: "cover",
+        backgroundPosition: "center",
         opacity: 0.85,
-        transform: "translateX(140px)", // 👈 move 100px to the right
         transformOrigin: "center",
       }}
     />

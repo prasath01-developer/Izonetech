@@ -18,6 +18,21 @@ import { toast } from 'sonner';
 import Layout from '@/components/Layout';
 import { Link } from 'react-router-dom';
 
+// TODO: In the future, replace this with admin-managed roles
+// (e.g. fetched from context, API, or localStorage set via admin panel)
+const INTERN_ROLES = [
+  'Frontend Developer',
+  'Backend Developer',
+  'Full Stack Developer',
+  'UI/UX Designer',
+  'Mobile App Developer',
+  'Digital Marketing',
+  'Content Writer',
+  'Graphic Designer',
+  'Software Tester (QA)',
+  'Data Analyst',
+];
+
 const InternshipOpenings = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -74,15 +89,15 @@ const InternshipOpenings = () => {
     <Layout>
       <section className="pt-32 pb-20 px-4 md:px-8 relative overflow-hidden bg-background">
         <div className="container-custom relative z-10">
+          <Link to="/career" className="inline-flex items-center text-primary hover:underline mb-8">
+            ← Back to Careers
+          </Link>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="text-center max-w-3xl mx-auto"
           >
-            <Link to="/career" className="inline-flex items-center text-primary hover:underline mb-8">
-              ← Back to Careers
-            </Link>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Internship <span className="gradient-text">Programs</span>
             </h1>
@@ -183,14 +198,18 @@ const InternshipOpenings = () => {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="role">Interested Intern Role</Label>
-                  <Input 
-                    id="role" 
-                    placeholder="e.g. Frontend Developer" 
-                    required 
-                    className="bg-background/50 border-primary/10" 
+                  <select
+                    id="role"
+                    required
                     value={formData.role}
                     onChange={handleInputChange}
-                  />
+                    className="w-full h-10 rounded-md border border-primary/10 bg-background/50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors"
+                  >
+                    <option value="" disabled>Select a role...</option>
+                    {INTERN_ROLES.map((r) => (
+                      <option key={r} value={r}>{r}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
