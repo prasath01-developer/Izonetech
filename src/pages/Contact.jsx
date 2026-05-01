@@ -16,22 +16,26 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/Layout";
+import { useAdmin } from "@/context/AdminContext";
 
 const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
     details: ["5th Cross Thillainagar,", "Tiruchirappalli-620018."],
+    link: "https://www.google.com/maps/place/iZone+Technologies/@10.823804,78.6838353,17z/data=!3m1!4b1!4m6!3m5!1s0x3baaf575cece510f:0xae4a11d646e91ce8!8m2!3d10.8237987!4d78.6864102!16s%2Fg%2F11h7s3n7k_?hl=en&entry=ttu",
   },
   {
     icon: Mail,
     title: "Email Us",
     details: ["innovativezone.tech@gmail.com", ""],
+    link: "mailto:innovativezone.tech@gmail.com",
   },
   {
     icon: Phone,
     title: "Call Us",
     details: ["+91-9943077284", ""],
+    link: "tel:+919943077284",
   },
   {
     icon: Clock,
@@ -49,6 +53,7 @@ const socialLinks = [
 
 const Contact = () => {
   const { toast } = useToast();
+  const { addContact } = useAdmin();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -67,6 +72,7 @@ const Contact = () => {
     setIsSubmitting(true);
 
     await new Promise((resolve) => setTimeout(resolve, 1000));
+    addContact(formData);
     toast({
       title: "Message Sent!",
       description: "We'll get back to you within 24 hours.",
@@ -240,21 +246,37 @@ const Contact = () => {
               </h2>
 
               <div className="grid sm:grid-cols-2 gap-6 mb-10">
-                {contactInfo.map((item, index) => (
-                  <div key={index} className="glass-card p-6 hover-glow">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                      <item.icon className="w-6 h-6 text-primary" />
+                {contactInfo.map((item, index) => {
+                  const CardContent = (
+                    <div className="glass-card p-6 h-full hover-glow transition-all duration-300">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                        <item.icon className="w-6 h-6 text-primary" />
+                      </div>
+                      <h3 className="font-display font-semibold mb-2">
+                        {item.title}
+                      </h3>
+                      {item.details.map((detail, idx) => (
+                        <p key={idx} className="text-muted-foreground text-sm">
+                          {detail}
+                        </p>
+                      ))}
                     </div>
-                    <h3 className="font-display font-semibold mb-2">
-                      {item.title}
-                    </h3>
-                    {item.details.map((detail, idx) => (
-                      <p key={idx} className="text-muted-foreground text-sm">
-                        {detail}
-                      </p>
-                    ))}
-                  </div>
-                ))}
+                  );
+
+                  return item.link ? (
+                    <a 
+                      key={index} 
+                      href={item.link} 
+                      target={item.title === "Visit Us" ? "_blank" : undefined}
+                      rel={item.title === "Visit Us" ? "noopener noreferrer" : undefined}
+                      className="block group"
+                    >
+                      {CardContent}
+                    </a>
+                  ) : (
+                    <div key={index}>{CardContent}</div>
+                  );
+                })}
               </div>
 
               {/* Social Links */}
@@ -280,16 +302,16 @@ const Contact = () => {
               <div className="glass-card overflow-hidden glow-border relative">
                 {/* Clickable overlay to open Google Maps */}
                 <a
-                  href="https://maps.app.goo.gl/7g1cZQPEXRnqZfCr5"
+                  href="https://www.google.com/maps/place/iZone+Technologies/@10.823804,78.6838353,17z/data=!3m1!4b1!4m6!3m5!1s0x3baaf575cece510f:0xae4a11d646e91ce8!8m2!3d10.8237987!4d78.6864102!16s%2Fg%2F11h7s3n7k_?hl=en&entry=ttu"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="absolute inset-0 z-20"
                 ></a>
 
                 <div className="aspect-video bg-muted relative flex items-center justify-center overflow-hidden">
-                  {/* Embedded Map */}
+                  {/* Embedded Map for iZone Technologies Trichy */}
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.918222876117!2d77.5946!3d12.9716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1672e0e8b5ef%3A0x1234567890abcdef!2s123%20Tech%20Street%2C%20Silicon%20Valley!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.791535787627!2d78.6838353!3d10.823804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baaf575cece510f%3A0xae4a11d646e91ce8!2siZone%20Technologies!5e0!3m2!1sen!2sin!4v1714210000000!5m2!1sen!2sin"
                     className="absolute inset-0 w-full h-full border-0"
                     allowFullScreen=""
                     loading="lazy"
@@ -332,15 +354,20 @@ const Contact = () => {
               <Button
                 variant="outline"
                 className="border-primary/50 hover:bg-primary/10"
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
               >
-                View FAQ
+                Send a Message
               </Button>
-              <Button
-                variant="outline"
-                className="border-border hover:bg-muted"
-              >
-                Schedule a Call
-              </Button>
+              <a href="tel:+919943077284" className="w-full sm:w-auto">
+                <Button
+                  variant="outline"
+                  className="border-border hover:bg-muted w-full"
+                >
+                  Schedule a Call
+                </Button>
+              </a>
             </div>
           </motion.div>
         </div>

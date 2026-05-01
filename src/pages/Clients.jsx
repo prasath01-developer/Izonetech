@@ -1,82 +1,7 @@
 import { motion } from "framer-motion";
 import { Building2, Users, Globe, Award, Star, Quote } from "lucide-react";
 import Layout from "@/components/Layout";
-
-const clients = [
-  {
-    name: "TechCorp Industries",
-    logo: "TC",
-    industry: "Technology",
-    description: "Enterprise software solutions and digital transformation.",
-  },
-  {
-    name: "Global Finance Ltd",
-    logo: "GF",
-    industry: "Finance",
-    description: "Secure banking and financial services platform.",
-  },
-  {
-    name: "HealthCare Plus",
-    logo: "HC",
-    industry: "Healthcare",
-    description: "Patient management and telemedicine solutions.",
-  },
-  {
-    name: "EduLearn Academy",
-    logo: "EL",
-    industry: "Education",
-    description: "Online learning platform and student management.",
-  },
-  {
-    name: "RetailMax Stores",
-    logo: "RM",
-    industry: "Retail",
-    description: "E-commerce and inventory management systems.",
-  },
-  {
-    name: "GreenEnergy Co",
-    logo: "GE",
-    industry: "Energy",
-    description: "Smart grid and renewable energy solutions.",
-  },
-  {
-    name: "MediaHub Network",
-    logo: "MH",
-    industry: "Media",
-    description: "Content management and streaming platform.",
-  },
-  {
-    name: "LogiTrans Solutions",
-    logo: "LT",
-    industry: "Logistics",
-    description: "Fleet management and supply chain optimization.",
-  },
-];
-
-const testimonials = [
-  {
-    quote:
-      "Izone Technologies transformed our digital presence completely. Their team delivered beyond our expectations with innovative solutions.",
-    author: "Rajesh Kumar",
-    position: "CEO, TechCorp Industries",
-    rating: 5,
-  },
-  {
-    quote:
-      "The WhatsApp marketing campaign they designed for us increased our customer engagement by 300%. Truly remarkable results.",
-    author: "Priya Sharma",
-    position: "Marketing Head, RetailMax",
-    rating: 5,
-  },
-  {
-    quote:
-      "Their software development team built a robust platform that handles millions of transactions daily. Highly recommended!",
-    author: "Amit Patel",
-    position: "CTO, Global Finance Ltd",
-    rating: 5,
-  },
-];
-
+import { useAdmin } from "@/context/AdminContext";
 const stats = [
   {
     icon: <Building2 className="w-8 h-8" />,
@@ -109,7 +34,11 @@ const itemVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
+import Counter from "../components/ui/Counter";
+
 const Clients = () => {
+  const { clients, testimonials } = useAdmin();
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -120,20 +49,18 @@ const Clients = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center max-w-3xl mx-auto"
+            className="text-left md:text-center max-w-3xl mx-auto flex flex-col items-start md:items-center"
           >
             <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
               Our Clients
             </span>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Trusted by
-              <span className="block mt-2 overflow-visible">
-                <span className="inline-block leading-[1.25] pb-[0.15em] gradient-text -mt-7">
-                  Industry Leaders
-                </span>
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+              Trusted by <br className="hidden md:block" />
+              <span className="inline-block gradient-text pb-2">
+                Industry Leaders
               </span>
             </h1>
-            <p className="text-lg text-muted-foreground -mt-5">
+            <p className="text-lg text-muted-foreground text-justify md:text-center">
               We're proud to partner with leading organizations across various
               industries to deliver exceptional digital solutions.
             </p>
@@ -149,7 +76,7 @@ const Clients = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"
           >
             {stats.map((stat, index) => (
               <motion.div
@@ -161,7 +88,7 @@ const Clients = () => {
                   {stat.icon}
                 </div>
                 <div className="font-display text-3xl md:text-4xl font-bold text-foreground mb-1">
-                  {stat.value}
+                  <Counter value={stat.value} />
                 </div>
                 <div className="text-muted-foreground text-sm">
                   {stat.label}
@@ -179,45 +106,48 @@ const Clients = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-left md:text-center mb-12 flex flex-col items-start md:items-center"
           >
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
               Our Valued <span className="gradient-text">Partners</span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-justify md:text-center">
               From startups to enterprises, we've helped businesses across
               industries achieve their digital goals.
             </p>
           </motion.div>
 
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {clients.map((client, index) => (
-              <motion.div
-                key={index}
-                variants={itemVariants}
-                className="glass-card p-6 group hover-glow cursor-pointer"
-              >
-                <div className="w-16 h-16 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <span className="font-display text-xl font-bold text-primary">
-                    {client.logo}
-                  </span>
+          <div className="w-full relative overflow-hidden py-4 -mx-4 px-4 py-8">
+            <motion.div
+              className="flex gap-6 w-max"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ ease: "linear", duration: 30, repeat: Infinity }}
+            >
+              {[...(clients || []), ...(clients || [])].map((client, index) => (
+                <div
+                  key={index}
+                  className="glass-card p-6 group hover-glow cursor-pointer w-[300px] shrink-0 h-full flex flex-col"
+                >
+                  <div className="w-16 h-16 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mb-4 overflow-hidden group-hover:bg-primary/20 transition-colors shrink-0">
+                    {client.icon ? (
+                      <img src={client.icon} alt={client.companyName} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="font-display text-xl font-bold text-primary">
+                        {client.companyName ? client.companyName.substring(0, 2).toUpperCase() : <Building2 />}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-1">
+                    {client.companyName || client.name}
+                  </h3>
+                  <p className="text-primary text-sm mb-2">{client.industry}</p>
+                  <p className="text-muted-foreground text-sm flex-1">
+                    {client.description}
+                  </p>
                 </div>
-                <h3 className="font-display text-lg font-semibold text-foreground mb-1">
-                  {client.name}
-                </h3>
-                <p className="text-primary text-sm mb-2">{client.industry}</p>
-                <p className="text-muted-foreground text-sm">
-                  {client.description}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -228,12 +158,12 @@ const Clients = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-left md:text-center mb-12 flex flex-col items-start md:items-center"
           >
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
               What Our <span className="gradient-text">Clients Say</span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-justify md:text-center">
               Don't just take our word for it. Here's what our clients have to
               say about working with us.
             </p>
@@ -244,17 +174,17 @@ const Clients = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-6"
+            className="flex overflow-x-auto gap-6 pb-6 snap-x"
           >
-            {testimonials.map((testimonial, index) => (
+            {testimonials?.map((testimonial, index) => (
               <motion.div
-                key={index}
+                key={testimonial.id || index}
                 variants={itemVariants}
-                className="glass-card glow-border p-8 relative"
+                className="glass-card glow-border p-8 relative w-[300px] md:w-[400px] shrink-0 snap-center"
               >
                 <Quote className="w-10 h-10 text-primary/20 absolute top-6 right-6" />
                 <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
+                  {[...Array(testimonial.rating || 5)].map((_, i) => (
                     <Star
                       key={i}
                       className="w-5 h-5 fill-primary text-primary"
@@ -262,18 +192,32 @@ const Clients = () => {
                   ))}
                 </div>
                 <p className="text-foreground mb-6 italic">
-                  "{testimonial.quote}"
+                  "{testimonial.description || testimonial.quote}"
                 </p>
-                <div>
-                  <p className="font-semibold text-foreground">
-                    {testimonial.author}
-                  </p>
-                  <p className="text-muted-foreground text-sm">
-                    {testimonial.position}
-                  </p>
+                <div className="flex items-center gap-4">
+                  {testimonial.image ? (
+                    <img 
+                      src={testimonial.image} 
+                      alt={testimonial.name || testimonial.author} 
+                      className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg border-2 border-primary/20">
+                      {(testimonial.name || testimonial.author)?.[0]?.toUpperCase()}
+                    </div>
+                  )}
+                  <div>
+                    <p className="font-semibold text-foreground">
+                      {testimonial.name || testimonial.author}
+                    </p>
+                    <p className="text-muted-foreground text-sm">
+                      {testimonial.designation || testimonial.position}
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             ))}
+
           </motion.div>
         </div>
       </section>
@@ -285,20 +229,20 @@ const Clients = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="glass-card glow-border p-12 md:p-16 text-center relative overflow-hidden"
+            className="glass-card glow-border p-8 md:p-16 text-left md:text-center relative overflow-hidden flex flex-col items-start md:items-center"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5" />
-            <div className="relative z-10">
+            <div className="relative z-10 w-full">
               <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
                 Join Our Growing List of Clients
               </h2>
-              <p className="text-muted-foreground max-w-xl mx-auto mb-8">
+              <p className="text-muted-foreground max-w-xl mx-auto mb-8 text-justify md:text-center">
                 Let's discuss how we can help your business achieve its digital
                 goals.
               </p>
               <a
                 href="/contact"
-                className="inline-flex items-center px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors w-full md:w-auto justify-center"
               >
                 Get Started Today
               </a>

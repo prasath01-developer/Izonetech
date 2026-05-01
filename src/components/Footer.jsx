@@ -14,6 +14,8 @@ const footerLinks = {
   company: [
     { name: "About Us", path: "/about" },
     { name: "Our Team", path: "/about#team" },
+    { name: "Portfolio", path: "/portfolio" },
+    { name: "Clients", path: "/clients" },
     { name: "Careers", path: "/career" },
     { name: "Contact", path: "/contact" },
   ],
@@ -28,7 +30,7 @@ const footerLinks = {
   ],
   resources: [
     { name: "Blog", path: "#" },
-    { name: "Case Studies", path: "/development#portfolio" },
+    { name: "Case Studies", path: "/portfolio" },
     { name: "Documentation", path: "#" },
     { name: "FAQ", path: "#" },
   ],
@@ -126,15 +128,20 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-primary mt-1 flex-shrink-0" />
-                <span className="text-muted-foreground text-sm max-w-[260px] leading-relaxed">
+                <a 
+                  href="https://www.google.com/maps/place/iZone+Technologies/@10.823804,78.6838353,17z/data=!3m1!4b1!4m6!3m5!1s0x3baaf575cece510f:0xae4a11d646e91ce8!8m2!3d10.8237987!4d78.6864102!16s%2Fg%2F11h7s3n7k_?hl=en&entry=ttu" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground text-sm max-w-[260px] leading-relaxed hover:text-primary transition-colors"
+                >
                   3rd Floor, Aruvi Arcade Complex, 5th Cross Thillainagar, North
                   Extension Road, Tiruchirapalli, Tamil Nadu-620018.
-                </span>
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-primary flex-shrink-0" />
                 <a
-                  href="mailto:hello@izone.tech"
+                  href="mailto:innovativezone.tech@gmail.com"
                   className="text-muted-foreground text-sm hover:text-primary transition-colors"
                 >
                   innovativezone.tech@gmail.com
@@ -143,7 +150,7 @@ export function Footer() {
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-primary flex-shrink-0" />
                 <a
-                  href="tel:+1234567890"
+                  href="tel:+919943077284"
                   className="text-muted-foreground text-sm hover:text-primary transition-colors"
                 >
                   +91-9943077284

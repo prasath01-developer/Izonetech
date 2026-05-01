@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import Layout from '@/components/Layout';
@@ -9,7 +9,7 @@ const projects = [
     title: 'E-Commerce Platform',
     category: 'Web Development',
     description: 'Modern shopping experience with real-time inventory, seamless checkout, and advanced analytics dashboard for store owners.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=500&fit=crop',
     tags: ['React', 'Node.js', 'Stripe', 'MongoDB'],
     client: 'ShopMax Inc.',
   },
@@ -33,7 +33,7 @@ const projects = [
     title: 'Healthcare Portal',
     category: 'Web Application',
     description: 'Patient management system with appointment scheduling, telemedicine integration, and secure medical records.',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=500&fit=crop',
+    image: '/healthcare_portal_mockup_1775119561961.png',
     tags: ['Vue.js', 'Python', 'PostgreSQL', 'HIPAA'],
     client: 'MediCare Plus',
   },
@@ -141,11 +141,7 @@ const Portfolio = () => {
                     className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <Button size="icon" variant="outline" className="rounded-full bg-background/80 backdrop-blur-sm">
-                      <ExternalLink className="w-4 h-4" />
-                    </Button>
-                  </div>
+
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-3 mb-3">
